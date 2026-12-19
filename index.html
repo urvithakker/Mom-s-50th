@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Happy 50th, Neeta · Julie · Mom</title>
+<meta name="claude:search" content="A birthday tribute page with fifty notes from family and friends, each hidden behind a card that opens with a tap. Warm cream page with handwritten-style lettering, floating polaroid photos and a photo collage of memories. Also known as a 50 reasons we love you site or a digital birthday card.">
 <meta name="description" content="50 reasons we love you — from the people who love you most.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -26,13 +27,14 @@
   .roles { margin: 6px 0 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 10px; font-size: 14px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: #6E5446; }
   .more { margin: 0; font-size: 28px; }
 
+  .years[hidden] { display: none; }
   .years { display: flex; flex-direction: column; align-items: center; gap: 28px; margin-bottom: 72px; }
   .years h2 { margin: 0; font-weight: 700; font-size: 44px; text-align: center; }
   .polaroids { display: flex; flex-wrap: wrap; justify-content: center; gap: 28px 22px; padding: 8px 0 16px; }
-  .pol { width: 160px; background: #fff; padding: 10px 10px 8px; box-shadow: 0 10px 28px rgba(43,36,32,.16); display: flex; flex-direction: column; gap: 6px; transform: rotate(var(--r)); }
+  .pol { width: 150px; background: #fff; padding: 10px 10px 8px; box-shadow: 0 10px 28px rgba(43,36,32,.16); display: flex; flex-direction: column; gap: 6px; transform: rotate(var(--r)); }
   .pol .ph { width: 100%; aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center; font-size: 13px; color: var(--soft); overflow: hidden; }
-  .pol .ph img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .pol span { font-family: Caveat, cursive; font-size: 22px; text-align: center; }
+  .pol .ph img { width: 100%; height: 100%; object-fit: cover; object-position: 60% 35%; display: block; }
+  .pol span { font-family: Caveat, cursive; font-size: 20px; line-height: 1.1; text-align: center; }
 
   .reasons-head { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 12px; margin-bottom: 36px; border-top: 1px solid var(--line); padding-top: 56px; }
   .reasons-head h2 { margin: 0; font-size: clamp(36px, 5vw, 56px); line-height: 1.05; }
@@ -43,8 +45,8 @@
   .tile { position: relative; aspect-ratio: 1 / 1; border-radius: 10px; border: 1.5px solid transparent; box-shadow: 0 1px 2px rgba(43,36,32,.08), 0 8px 20px rgba(43,36,32,.06); transform: rotate(var(--r)); cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 16px; font: inherit; color: var(--ink); transition: transform .2s ease; }
   .tile:hover, .tile:focus-visible { transform: translateY(-3px); }
   .tile:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
-  .tile .num { position: absolute; top: 10px; left: 14px; font-family: Caveat, cursive; font-weight: 700; font-size: 28px; color: var(--accent); }
-  .tile .thumb { width: 72%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 8px; }
+  .tile .num { position: absolute; z-index: 1; top: 8px; left: 10px; padding: 0 6px; border-radius: 8px; background: rgba(255,253,248,.85); line-height: 1.15; font-family: Caveat, cursive; font-weight: 700; font-size: 28px; color: var(--accent); }
+  .tile .thumb { width: 72%; aspect-ratio: 1 / 1; object-fit: cover; object-position: center 30%; border-radius: 8px; }
   .tile .status { font-size: 12px; font-weight: 500; color: var(--soft); }
   .tile.opened { background: #FFFDF8 !important; border: 1.5px dashed #CBBFAF; }
   .tile.opened svg, .tile.opened .thumb { opacity: .45; }
@@ -53,19 +55,33 @@
 
   .overlay { position: fixed; inset: 0; background: rgba(43,36,32,.55); display: flex; align-items: center; justify-content: center; padding: 20px; z-index: 10; }
   .overlay[hidden] { display: none; }
-  .note { width: 100%; max-width: 460px; background: #FFFDF8; border-radius: 16px; overflow: hidden; box-shadow: 0 24px 60px rgba(0,0,0,.25); animation: pop .35s cubic-bezier(.2,.8,.2,1); }
-  .note-top { position: relative; height: 220px; display: flex; align-items: center; justify-content: center; }
-  .note-top img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-  .note-top .num { position: absolute; z-index: 1; top: 14px; left: 20px; font-family: Caveat, cursive; font-weight: 700; font-size: 36px; color: var(--accent); }
+  .note { width: 100%; max-width: 460px; max-height: calc(100vh - 40px); display: flex; flex-direction: column; background: #FFFDF8; border-radius: 16px; overflow: hidden; box-shadow: 0 24px 60px rgba(0,0,0,.25); animation: pop .35s cubic-bezier(.2,.8,.2,1); }
+  .note-top { position: relative; flex: none; height: 220px; display: flex; align-items: center; justify-content: center; }
+  .note-top img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 30%; }
+  .note-top .num { position: absolute; z-index: 1; top: 12px; left: 14px; padding: 0 8px; border-radius: 10px; background: rgba(255,253,248,.88); line-height: 1.15; font-family: Caveat, cursive; font-weight: 700; font-size: 36px; color: var(--accent); }
   .close { position: absolute; z-index: 1; top: 10px; right: 10px; width: 44px; height: 44px; border-radius: 999px; border: 0; background: rgba(255,255,255,.8); cursor: pointer; display: flex; align-items: center; justify-content: center; }
-  .note-body { padding: 28px 32px; display: flex; flex-direction: column; gap: 16px; }
-  .note-text { margin: 0; font-family: Caveat, cursive; font-size: 32px; line-height: 1.2; }
+  .note-body { padding: 28px 32px; display: flex; flex-direction: column; gap: 16px; overflow-y: auto; }
+  .note-text { margin: 0; font-family: Caveat, cursive; font-size: 30px; line-height: 1.2; white-space: pre-line; }
   .note-from { margin: 0; font-size: 15px; font-weight: 500; color: var(--soft); }
   .note-nav { display: flex; justify-content: space-between; gap: 12px; margin-top: 8px; }
   .btn { min-height: 44px; padding: 0 20px; border-radius: 999px; font: 500 15px Inter, sans-serif; cursor: pointer; }
   .btn-ghost { border: 1px solid #CBBFAF; background: transparent; color: var(--ink); }
   .btn-main { border: 0; background: var(--accent); color: #fff; font-weight: 600; }
   .btn-main:hover { background: var(--accent-dark); }
+
+
+  .memories { margin-top: 88px; border-top: 1px solid var(--line); padding-top: 56px; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+  .memories[hidden] { display: none; }
+  .memories h2 { margin: 0; font-size: clamp(36px, 5vw, 56px); line-height: 1.05; text-align: center; }
+  .memories > p { margin: 0 0 24px; font-size: 18px; color: var(--muted); text-align: center; }
+  .gallery { width: 100%; columns: 3 260px; column-gap: 18px; }
+  .gallery figure { margin: 0 0 18px; break-inside: avoid; background: #fff; padding: 8px 8px 6px; box-shadow: 0 6px 18px rgba(43,36,32,.10); border-radius: 4px; }
+  .gallery button { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
+  .gallery img { width: 100%; display: block; border-radius: 2px; }
+  .gallery figcaption { font-family: Caveat, cursive; font-size: 22px; text-align: center; padding-top: 4px; }
+  .viewer { position: fixed; inset: 0; background: rgba(20,16,14,.88); display: flex; align-items: center; justify-content: center; padding: 24px; z-index: 20; }
+  .viewer[hidden] { display: none; }
+  .viewer img { max-width: 100%; max-height: 86vh; border-radius: 6px; box-shadow: 0 20px 60px rgba(0,0,0,.4); }
 
   @keyframes rise { from { opacity: 0; transform: translateY(48px) rotate(var(--r)) scale(.92); } }
   @keyframes drift { 50% { transform: translateY(-10px) rotate(var(--r)); } }
@@ -102,7 +118,21 @@
 
   <div class="grid" id="grid"></div>
 
+
+  <section class="memories" id="memories" aria-labelledby="mem-title" hidden>
+    <h2 id="mem-title" class="serif">Memories</h2>
+    <p>A few of our favourite moments with you.</p>
+    <div class="gallery" id="gallery"></div>
+  </section>
+
   <p class="footer hand">With all our love, always.</p>
+</div>
+
+<div class="viewer" id="viewer" hidden>
+  <button class="close" id="viewer-close" type="button" aria-label="Close photo" style="position:fixed;top:16px;right:16px">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2B2420" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+  </button>
+  <img id="viewer-img" alt="">
 </div>
 
 <div class="overlay" id="overlay" hidden>
@@ -139,69 +169,86 @@
      from:  name + how they know her
      photo: optional, e.g. "photos/note-12.jpg". Leave ""
             to show the little illustration instead.
+     from:  leave "" to show no name.
+     pos:   optional, which part of the photo to keep, e.g. "center 10%".
    ========================================================= */
 const LIFE_PHOTOS = [
-  { src: "", label: "Baby photo",       year: "[year]" },
-  { src: "", label: "School days",      year: "[year]" },
-  { src: "", label: "Wedding day",      year: "[year]" },
-  { src: "", label: "With the kids",    year: "[year]" },
-  { src: "", label: "A favourite trip", year: "[year]" },
-  { src: "", label: "Her today",        year: "2026"   },
+  { src: "photos/life/01-toddler.jpg", label: "Where it all began", year: "Where it all began", pos: "center 25%" },
+  { src: "photos/life/02-lehenga.jpg", label: "Tiny & dressed up", year: "Tiny & dressed up", pos: "center 20%" },
+  { src: "photos/life/03-hug.jpg", label: "Growing up", year: "Growing up", pos: "center 40%" },
+  { src: "photos/life/04-pink.jpg", label: "Growing up", year: "Growing up", pos: "center 30%" },
+  { src: "photos/life/05-trio.jpg", label: "Growing up", year: "Growing up", pos: "center 30%" },
+  { src: "photos/life/06-teen.jpg", label: "Those curls!", year: "Those curls!", pos: "center 15%" },
+  { src: "photos/life/07-young.jpg", label: "Young & carefree", year: "Young & carefree", pos: "center 25%" },
+  { src: "photos/life/08-bride.jpg", label: "The bride", year: "The bride", pos: "center 35%" },
+  { src: "photos/life/09-newborn.jpg", label: "Becoming Mom", year: "Becoming Mom", pos: "center 40%" },
+  { src: "photos/life/10-kashmir.jpg", label: "Family trips", year: "Family trips", pos: "center 40%" },
+  { src: "photos/family-young.jpg", label: "Our little family", year: "Our little family", pos: "center 55%" },
 ];
 
 const NOTES = [
-  { text: "[Note #1]",  from: "[Name], [how they know her]", photo: "" },
-  { text: "[Note #2]",  from: "[Name], [how they know her]", photo: "" },
-  { text: "[Note #3]",  from: "[Name], [how they know her]", photo: "" },
-  { text: "[Note #4]",  from: "[Name], [how they know her]", photo: "" },
-  { text: "[Note #5]",  from: "[Name], [how they know her]", photo: "" },
-  { text: "[Note #6]",  from: "[Name], [how they know her]", photo: "" },
-  { text: "[Note #7]",  from: "[Name], [how they know her]", photo: "" },
-  { text: "[Note #8]",  from: "[Name], [how they know her]", photo: "" },
-  { text: "[Note #9]",  from: "[Name], [how they know her]", photo: "" },
-  { text: "[Note #10]", from: "[Name], [how they know her]", photo: "" },
-  { text: "[Note #11]", from: "[Name], [how they know her]", photo: "" },
-  { text: "[Note #12]", from: "[Name], [how they know her]", photo: "" },
-  { text: "[Note #13]", from: "[Name], [how they know her]", photo: "" },
-  { text: "[Note #14]", from: "[Name], [how they know her]", photo: "" },
-  { text: "[Note #15]", from: "[Name], [how they know her]", photo: "" },
-  { text: "[Note #16]", from: "[Name], [how they know her]", photo: "" },
-  { text: "[Note #17]", from: "[Name], [how they know her]", photo: "" },
-  { text: "[Note #18]", from: "[Name], [how they know her]", photo: "" },
-  { text: "[Note #19]", from: "[Name], [how they know her]", photo: "" },
-  { text: "[Note #20]", from: "[Name], [how they know her]", photo: "" },
-  { text: "[Note #21]", from: "[Name], [how they know her]", photo: "" },
-  { text: "[Note #22]", from: "[Name], [how they know her]", photo: "" },
-  { text: "[Note #23]", from: "[Name], [how they know her]", photo: "" },
-  { text: "[Note #24]", from: "[Name], [how they know her]", photo: "" },
-  { text: "[Note #25]", from: "[Name], [how they know her]", photo: "" },
-  { text: "[Note #26]", from: "[Name], [how they know her]", photo: "" },
-  { text: "[Note #27]", from: "[Name], [how they know her]", photo: "" },
-  { text: "[Note #28]", from: "[Name], [how they know her]", photo: "" },
-  { text: "[Note #29]", from: "[Name], [how they know her]", photo: "" },
-  { text: "[Note #30]", from: "[Name], [how they know her]", photo: "" },
-  { text: "[Note #31]", from: "[Name], [how they know her]", photo: "" },
-  { text: "[Note #32]", from: "[Name], [how they know her]", photo: "" },
-  { text: "[Note #33]", from: "[Name], [how they know her]", photo: "" },
-  { text: "[Note #34]", from: "[Name], [how they know her]", photo: "" },
-  { text: "[Note #35]", from: "[Name], [how they know her]", photo: "" },
-  { text: "[Note #36]", from: "[Name], [how they know her]", photo: "" },
-  { text: "[Note #37]", from: "[Name], [how they know her]", photo: "" },
-  { text: "[Note #38]", from: "[Name], [how they know her]", photo: "" },
-  { text: "[Note #39]", from: "[Name], [how they know her]", photo: "" },
-  { text: "[Note #40]", from: "[Name], [how they know her]", photo: "" },
-  { text: "[Note #41]", from: "[Name], [how they know her]", photo: "" },
-  { text: "[Note #42]", from: "[Name], [how they know her]", photo: "" },
-  { text: "[Note #43]", from: "[Name], [how they know her]", photo: "" },
-  { text: "[Note #44]", from: "[Name], [how they know her]", photo: "" },
-  { text: "[Note #45]", from: "[Name], [how they know her]", photo: "" },
-  { text: "[Note #46]", from: "[Name], [how they know her]", photo: "" },
-  { text: "[Note #47]", from: "[Name], [how they know her]", photo: "" },
-  { text: "[Note #48]", from: "[Name], [how they know her]", photo: "" },
-  { text: "[Note #49]", from: "[Name], [how they know her]", photo: "" },
-  { text: "[Note #50]", from: "[Name], [how they know her]", photo: "" },
+  { text: "A nanad by relation, but a friend who holds a special place in my heart ❤️ Your love, warmth, endless laughter and those little nok-jhoks make our bond so precious. So grateful to have you in my life! Keep being your beautiful, crazy self! 🥰😘", from: "Sapna", photo: "photos/sapna.jpg", pos: "center 14%" },
+  { text: "[Note #2]", from: "[Name]", photo: "" },
+  { text: "[Note #3]", from: "[Name]", photo: "" },
+  { text: "I love the way Neeta aunty talks with people, her calmness makes every conversation relaxing. Happy Birthday Neeta aunty ❤️", from: "Aryan", photo: "" },
+  { text: "You always trusted me and gave me the freedom to chase what I wanted, explore life on my own, and go wherever I wanted, whenever I wanted.", from: "", photo: "photos/family-sf.jpg", pos: "center 78%" },
+  { text: "Her kindness, warmth, and the genuine care she shows to everyone around her.", from: "Jayesh", photo: "" },
+  { text: "[Note #7]", from: "[Name]", photo: "" },
+  { text: "[Note #8]", from: "[Name]", photo: "" },
+  { text: "❤️ Best Friend ❤️ Forever friendship! 💕\n\nA best friend is a precious gift who makes every moment special and fills life with happiness. ❤️", from: "Kamlesh uncle", photo: "photos/kamlesh.jpg" },
+  { text: "[Note #10]", from: "[Name]", photo: "" },
+  { text: "You almost never complain about everyday problems. You just handle them.", from: "", photo: "photos/family-home.jpg", pos: "center 38%" },
+  { text: "[Note #12]", from: "[Name]", photo: "" },
+  { text: "Happy 50th Birthday, Neeta! ❤️\n\n27 years of friendship, countless memories, sharing clothes, sharing every little thing, and being there through all the ups and downs of life. From everyday calls to hours of endless talks, you have become such a beautiful part of my life.\n\nI truly believe God gifted me a beautiful person in you. Life is so much more special with you by my side.\n\nCheers to our friendship, endless gossip, crazy moments and many more years of togetherness! My soul sister, my forever person. Love you always! ❤️😘", from: "Pallavi", photo: "photos/pallavi.jpg" },
+  { text: "She treats me like her own daughter, loves me like my mom, and always gets gifts for me ❤️", from: "Trisha", photo: "photos/trisha.jpg", pos: "center 25%" },
+  { text: "[Note #15]", from: "[Name]", photo: "" },
+  { text: "Half a century of kindness, silent strength & a heart that knows only love. Celebrating 50 years of a soul so rare, beautiful inside out & humble beyond words.", from: "Sameer", photo: "photos/sameer.jpg", pos: "center 22%" },
+  { text: "How she takes care of others while she is taking care of herself.", from: "Kush", photo: "" },
+  { text: "[Note #18]", from: "[Name]", photo: "" },
+  { text: "You are everyone's best customer. Every shopkeeper, every vendor, every salesperson knows and loves you! 🛍️😄", from: "", photo: "photos/salon.jpg" },
+  { text: "You can turn any word into a brand-new one and call anyone by any name. Maha Shankar Devan, anyone? 😂", from: "", photo: "photos/family-train.jpg", pos: "center 47%" },
+  { text: "You adapt to anyone and make friends wherever you go.", from: "", photo: "photos/family-party.jpg", pos: "center 40%" },
+  { text: "I'm too busy for this, but you know how much I care for you. Always here for you.", from: "Vicky", photo: "photos/vicky.jpg" },
+  { text: "You don't look a day older than you did in this photo, when I was maybe two! 🎂", from: "", photo: "photos/young-mom.jpg", pos: "35% 30%" },
+  { text: "Her unstoppable energy and the way she shows up for the people she loves, no questions asked, every single time.", from: "Karishma", photo: "" },
+  { text: "She is younger than me, but she behaves like my elder sister and takes care of me. She's the one I can share everything with. Blessed to have her, always there whenever I have any problem ❤️", from: "Neelam Kothari", photo: "photos/neelam.jpg", pos: "center 22%" },
+  { text: "Thanks for being the coolest saas ever 😂😂", from: "Shubham", photo: "" },
+  { text: "You can finish a whole box of ice cream in one go and happily survive on desserts alone. 🍦🍰", from: "", photo: "photos/icecream.jpg" },
+  { text: "You're sure you've convinced everyone that you've eaten… but we all know you haven't! 😄", from: "", photo: "" },
+  { text: "You remember what everyone likes and dislikes, and make each of us feel special.", from: "", photo: "photos/family-big.jpg", pos: "center 55%" },
+  { text: "You taught me to follow my heart, do what I love, and make the most of my time.", from: "", photo: "photos/beach.jpg", pos: "center 35%" },
+  { text: "We love your enthusiasm for trying on outfit after outfit until you find the one, no matter how many changes it takes. 😄", from: "", photo: "photos/her-bubbles.jpg" },
+  { text: "No matter how far we are, true friendship always keeps our hearts connected forever. 🥰💕", from: "", photo: "photos/friend-sofa.jpg", pos: "center 20%" },
+  { text: "[Note #33]", from: "[Name]", photo: "" },
+  { text: "Hi Neeta, wishing you a very happy birthday 🎂 Bahot hi cool, helping nature, looking beautiful, always ready for party aur bahot kuch… but protocol hai, nahi likh sakta zyada 😀😀", from: "KK", photo: "photos/kk.jpg" },
+  { text: "Always feel comfortable with her. Ever smiling n nakhrali.", from: "Mona", photo: "photos/mona.jpg" },
+  { text: "You have the most creative ways of blaming everything on Papa's classes and his earphones… which, yes, are on in this photo too. 🎧😂", from: "", photo: "photos/earphones.jpg" },
+  { text: "She just knows how to keep everyone happy, observing and noticing the minutest details of what they like n what they don't! Cute how she knew Masala Vadapav & Samosa Burger could make me happy and would order it before I was there… 😭😂", from: "Sara", photo: "" },
+  { text: "Her endless kindness and quiet strength make her the true heart of our home. She has a beautiful way of turning the simplest everyday moments into memories we cherish forever. Sharing this journey of life with her is, and always will be, my greatest blessing. ❤️", from: "Deepak", photo: "photos/deepak.jpg" },
+  { text: "How she makes everyone feel loved without even trying — with her warm smile, her endless patience, and food that always tastes like home.", from: "Damyanti", photo: "photos/damyanti.jpg", pos: "center 6%" },
+  { text: "Everyone is a fan of your cooking, from thepla and undhiyu to your famous Pakistani biryani, and so many more dishes.", from: "", photo: "photos/family-dinner.jpg", pos: "center 50%" },
+  { text: "Thank you for the happiest part of my life ❤️", from: "Shubham", photo: "photos/shubham.jpg", pos: "center 42%" },
+  { text: "You can make even complete strangers feel like your own, and that takes a really big heart. ❤️", from: "", photo: "photos/big-heart.jpg", pos: "center 60%" },
+  { text: "How your eyes are somehow always closed in pictures, and we love every single one anyway. 📸😂", from: "", photo: "photos/eyes-closed.jpg", pos: "center 43%" },
+  { text: "I like that she's always a happy-go-lucky person and is enjoyable company in any situation.", from: "Sanika", photo: "" },
+  { text: "You find happiness in the smallest things: a cup of coffee, a good song, fresh flowers.", from: "", photo: "photos/her-today.jpg", pos: "60% 35%" },
+  { text: "We love your courage to keep learning and trying new things: insurance, makeup, Buddhist chanting, salsa… and whatever comes next!", from: "", photo: "photos/family-garden.jpg", pos: "center 32%" },
+  { text: "You make taking care of the house and all of us look easy, even when it takes so much work.", from: "", photo: "photos/family-young.jpg", pos: "center 55%" },
+  { text: "We love watching you and Raj entertain each other. Can't be together, can't be without each other! 😂❤️", from: "", photo: "photos/raj.jpg", pos: "center 38%" },
+  { text: "How you and Mehak are so alike, in your actions, your expressions and your style. 🍰", from: "", photo: "photos/mehak.jpg" },
+  { text: "You give so much of yourself for the family. Even in your hardest times, you're still thinking of everyone else first.", from: "", photo: "photos/couple-xmas.jpg" },
+];
+
+/* MEMORIES: photos for the "Memories" gallery. The section stays
+   hidden while this list is empty.
+   Example: { src: "photos/memories/goa-trip.jpg", caption: "Goa, 2019" },
+   caption is optional. */
+const MEMORIES = [
 ];
 /* ===================== END OF EDITS ===================== */
+
+// Cards still showing a placeholder are hidden until a real note is added.
+const SHOWN = NOTES.filter((n) => !/^\[Note #/.test(n.text));
 
 const ICONS = [
   'M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z',
@@ -224,8 +271,8 @@ const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&l
 
 // Life over the years
 document.getElementById('polaroids').innerHTML = LIFE_PHOTOS.map((p, i) => `
-  <figure class="pol" style="--r:${POL_TILTS[i % 6]};--d:${(0.2 + i * 0.2).toFixed(1)}s;margin:0">
-    <div class="ph" style="background:${TINTS[i % TINTS.length]}">${p.src ? `<img src="${esc(p.src)}" alt="${esc(p.label)}" loading="lazy">` : esc(p.label)}</div>
+  <figure class="pol" style="--r:${POL_TILTS[i % 6]};--d:${(0.2 + (i % 6) * 0.15).toFixed(2)}s;margin:0">
+    <div class="ph" style="background:${TINTS[i % TINTS.length]}">${p.src ? `<img src="${esc(p.src)}" alt="${esc(p.label)}" loading="lazy" style="${p.pos ? 'object-position:' + esc(p.pos) : ''}">` : esc(p.label)}</div>
     <span>${esc(p.year)}</span>
   </figure>`).join('');
 
@@ -236,30 +283,31 @@ const save = () => { try { localStorage.setItem('opened50', JSON.stringify(opene
 
 const grid = document.getElementById('grid');
 function renderGrid() {
-  grid.innerHTML = NOTES.map((n, i) => {
+  grid.innerHTML = SHOWN.map((n, i) => {
     const isOpen = opened.includes(i);
     return `<button type="button" class="tile${isOpen ? ' opened' : ''}" data-i="${i}" aria-label="Open reason ${i + 1}" style="background:${TINTS[i % TINTS.length]};--r:${TILTS[i % TILTS.length]}">
       <span class="num">#${i + 1}</span>
-      ${n.photo ? `<img class="thumb" src="${esc(n.photo)}" alt="" loading="lazy">` : icon(i, 64, 1.5)}
+      ${n.photo ? `<img class="thumb" src="${esc(n.photo)}" alt="" loading="lazy" style="${n.pos ? 'object-position:' + esc(n.pos) : ''}">` : icon(i, 64, 1.5)}
       <span class="status">${isOpen ? 'Opened' : 'Tap to open'}</span>
     </button>`;
   }).join('');
-  document.getElementById('count').textContent = `${opened.length} of ${NOTES.length} opened`;
+  document.getElementById('count').textContent = `${opened.length} of ${SHOWN.length} opened`;
 }
 
 const overlay = document.getElementById('overlay');
 let cur = 0, lastFocus = null;
 function show(i) {
-  cur = (i + NOTES.length) % NOTES.length;
-  const n = NOTES[cur];
+  cur = (i + SHOWN.length) % SHOWN.length;
+  const n = SHOWN[cur];
   if (!opened.includes(cur)) { opened.push(cur); save(); }
   document.getElementById('note-num').textContent = `#${cur + 1}`;
   document.getElementById('note-top').style.background = TINTS[cur % TINTS.length];
-  document.getElementById('note-art').innerHTML = n.photo ? `<img src="${esc(n.photo)}" alt="">` : icon(cur, 104, 1.3);
+  document.getElementById('note-art').innerHTML = n.photo ? `<img src="${esc(n.photo)}" alt="" style="${n.pos ? 'object-position:' + esc(n.pos) : ''}">` : icon(cur, 104, 1.3);
   document.getElementById('note-text').textContent = n.text;
-  document.getElementById('note-from').textContent = `— ${n.from}`;
+  const fromEl = document.getElementById('note-from'); fromEl.textContent = n.from ? `— ${n.from}` : ''; fromEl.hidden = !n.from;
   if (overlay.hidden) { lastFocus = document.activeElement; overlay.hidden = false; document.body.style.overflow = 'hidden'; }
-  document.getElementById('next').focus();
+  document.querySelector('.note-body').scrollTop = 0;
+  document.getElementById('next').focus({ preventScroll: true });
   renderGrid();
 }
 function closeNote() {
@@ -278,6 +326,28 @@ document.addEventListener('keydown', (e) => {
   if (e.key === 'ArrowRight') show(cur + 1);
   if (e.key === 'ArrowLeft') show(cur - 1);
 });
+
+// Memories gallery
+const viewer = document.getElementById('viewer');
+if (MEMORIES.length) {
+  document.getElementById('memories').hidden = false;
+  document.getElementById('gallery').innerHTML = MEMORIES.map((m, i) => `
+    <figure>
+      <button type="button" data-m="${i}" aria-label="View photo${m.caption ? ': ' + esc(m.caption) : ''}"><img src="${esc(m.src)}" alt="${esc(m.caption || '')}" loading="lazy"></button>
+      ${m.caption ? `<figcaption>${esc(m.caption)}</figcaption>` : ''}
+    </figure>`).join('');
+  document.getElementById('gallery').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-m]'); if (!b) return;
+    const m = MEMORIES[+b.dataset.m];
+    const vi = document.getElementById('viewer-img'); vi.src = m.src; vi.alt = m.caption || '';
+    viewer.hidden = false; document.body.style.overflow = 'hidden';
+    document.getElementById('viewer-close').focus();
+  });
+}
+const closeViewer = () => { viewer.hidden = true; document.body.style.overflow = ''; };
+document.getElementById('viewer-close').addEventListener('click', closeViewer);
+viewer.addEventListener('click', (e) => { if (e.target === viewer) closeViewer(); });
+document.addEventListener('keydown', (e) => { if (!viewer.hidden && e.key === 'Escape') closeViewer(); });
 
 renderGrid();
 </script>
